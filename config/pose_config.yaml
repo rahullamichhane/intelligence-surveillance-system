@@ -1,0 +1,12 @@
+model_path: data/models/yolov8n-pose.pt
+confidence: 0.5
+iou: 0.45
+max_detections: 100
+
+posture_thresholds:
+  fall_angle_deg: 35        # hip-shoulder angle to consider lying
+  torso_height_ratio: 0.35  # torso height vs bbox height
+  crouch_knee_ratio: 0.45
+  run_velocity_px: 120      # change in bbox center per second
+  smoothing_frames: 5
+

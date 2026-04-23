@@ -1,0 +1,7 @@
+enabled: true
+min_zoom: 1.0
+max_zoom: 2.5
+pinch_start_threshold: 0.06
+pinch_sensitivity: 1.1
+smoothing: 0.15
+

@@ -1,0 +1,104 @@
+# ===========================================
+# EDGE PROCESSING CONFIGURATION
+# ===========================================
+# Ultra-low latency, bandwidth-efficient processing
+
+# --- Edge Processor Settings ---
+edge_processor:
+  # Processing
+  skip_frames: 2                    # Process every Nth frame (higher = faster, less accurate)
+  detection_interval_ms: 100        # Minimum time between detections (ms)
+  max_queue_size: 3                 # Frame buffer size
+  
+  # Resolution
+  process_resolution: [640, 480]    # Resolution for AI processing
+  output_resolution: [1920, 1080]   # Resolution for display/output
+  
+  # Bandwidth
+  jpeg_quality: 85                  # JPEG compression quality (1-100)
+  send_results_only: true           # Send only detections, not frames
+  
+  # Latency Optimization
+  enable_smart_skip: true           # Enable motion-based frame skipping
+  motion_threshold: 10              # Skip if motion < threshold (0-100)
+  adaptive_skip: true               # Adjust skip rate based on FPS
+
+# --- Stream Manager Settings ---
+stream_manager:
+  # Connection
+  max_retries: 5                    # Max reconnection attempts
+  retry_delay_seconds: 2.0          # Delay between retries
+  health_check_interval_seconds: 30 # Stream health check interval
+  
+  # Buffer
+  buffer_size: 2                    # Frame buffer size
+  
+  # Resolution
+  target_width: 1920
+  target_height: 1080
+  
+  # Bitrate
+  bitrate_kbps: 2000                # Target bitrate for stream
+
+# --- Bandwidth Optimizer Settings ---
+bandwidth_optimizer:
+  # Limits
+  max_bandwidth_kbps: 1000          # Maximum bandwidth (Kbps)
+  max_fps: 15                       # Maximum frames per second to send
+  
+  # Compression
+  jpeg_quality: 85
+  png_compression: 6
+  enable_webp: true                 # Use WebP for better compression
+  
+  # Transmission
+  send_results_only: true           # Send only detection results
+  send_keyframes_only: false        # Send only keyframes
+  keyframe_interval: 30             # Send full frame every N frames
+  
+  # Adaptive Quality
+  enable_adaptive_quality: true
+  latency_threshold_ms: 100         # Latency threshold for quality adjustment
+  bandwidth_check_interval: 5       # Check interval (seconds)
+  
+  # Payload
+  max_payload_size_kb: 500          # Maximum payload size
+
+# --- Distributed Tracker Settings ---
+distributed_tracker:
+  # Re-identification
+  feature_match_threshold: 0.7      # Minimum similarity for matching
+  time_match_threshold: 10.0        # Max time gap for matching (seconds)
+  
+  # Track Management
+  max_track_age: 30.0               # Remove tracks after this many seconds
+  min_appearances: 1                # Minimum appearances to create track
+  
+  # Feature Extraction
+  embedding_size: 512               # Feature embedding size
+  crop_size: [128, 256]             # Person crop size for ReID
+
+# --- Camera Configuration ---
+cameras:
+  cam0:
+    enabled: true
+    rtsp_url: ""                    # rtsp://user:pass@ip:port/path
+    http_url: ""                    # http://ip:port/mjpeg
+    fallback_urls: []
+    fps: 30
+    resolution: [1920, 1080]
+    
+  cam1:
+    enabled: false
+    rtsp_url: ""
+    http_url: ""
+    
+  cam2:
+    enabled: false
+    rtsp_url: ""
+    http_url: ""
+    
+  cam3:
+    enabled: false
+    rtsp_url: ""
+    http_url: ""

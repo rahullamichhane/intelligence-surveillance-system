@@ -1,0 +1,13 @@
+defaults:
+  tolerance: 0.45
+  repeat_tolerance: 0.5
+  repeat_cooldown_seconds: 300
+  snapshot_dir: data/watchlist/sightings
+
+people:
+  # Example entry, replace embedding path with a .npy produced by face_recognition
+  - id: person_001
+    name: Jane Doe
+    embedding: data/watchlist/jane_doe.npy
+    tolerance: 0.4
+

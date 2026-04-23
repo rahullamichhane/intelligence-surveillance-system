@@ -1,0 +1,189 @@
+allowed_classes:
+  # Core surveillance targets
+  - person
+  - bicycle
+  - car
+  - motorcycle
+  - bus
+  - truck
+  - train
+  - boat
+  - airplane
+  # Safety & emergency
+  - fire hydrant
+  - stop sign
+  - traffic light
+  - knife
+  - scissors
+  # Vehicles
+  - ambulance
+  - police car
+  - taxi
+  - trailer
+  - tractor
+  # Common objects (reduce false positives)
+  - backpack
+  - handbag
+  - suitcase
+  - box
+  - package
+  - bag
+  - briefcase
+  # Sports & recreation
+  - skateboard
+  - surfboard
+  - skis
+  - snowboard
+  - tennis racket
+  - baseball bat
+  - kite
+  - frisbee
+  - sports ball
+  # Furniture & indoor
+  - chair
+  - couch
+  - bench
+  - dining table
+  - bed
+  - toilet
+  - tv
+  - laptop
+  - remote
+  - keyboard
+  - mouse
+  - cell phone
+  # Food & drink
+  - bottle
+  - cup
+  - wine glass
+  - bowl
+  - fork
+  - spoon
+  - knife
+  - banana
+  - apple
+  - sandwich
+  - orange
+  - pizza
+  - donut
+  - cake
+  # Animals (potential threats or assets)
+  - dog
+  - cat
+  - horse
+  - cow
+  - sheep
+  - bird
+  # Other
+  - umbrella
+  - scarf
+  - tie
+  - clock
+  - book
+  - vase
+
+# Critical classes for high-priority alerts (weapons, hazards)
+critical_classes:
+  - gun
+  - handgun
+  - pistol
+  - rifle
+  - knife
+  - scissors
+  - baseball bat
+
+max_counts:
+  person: 6
+  car: 4
+
+alert_cooldown_seconds: 1.5
+unknown_object_policy: allow # changed from flag to reduce false positives
+critical_classes:
+  - gun
+  - weapon
+  - knife
+  - firearm
+
+fall_detection:
+  aspect_ratio_threshold: 1.5
+  min_area_pixels: 12000
+  cooldown_seconds: 3.0
+
+specialized_models:
+  weapon:
+    path: data/models/weapon_yolov8.pt  # Optional custom weapon model
+    confidence: 0.35
+    labels:
+      - gun
+      - pistol
+      - rifle
+      - knife
+      - weapon
+  fire:
+    path: data/models/fire_yolov8.pt    # Optional custom fire/flame model
+    confidence: 0.30
+    labels:
+      - fire
+      - flame
+      - smoke
+
+fire_filter:
+  min_area_ratio: 0.02
+  min_contour_area: 3000
+  persistence_frames: 3
+  min_saturation: 175
+  min_value: 190
+  motion_ratio_threshold: 0.02
+  high_area_ratio: 0.1
+
+detector:
+  model_path: yolov8n.pt   # try yolov8s.pt / yolov8m.pt / yolov8l.pt for higher accuracy
+  confidence_threshold: 0.35
+  nms_iou_threshold: 0.50
+  max_detections: 120
+  imgsz: 640               # try 768/960 for higher accuracy (slower)
+  temporal_window: 5
+  temporal_min_hits: 3
+  spatial_match_iou: 0.35
+  class_thresholds:
+    person: 0.40
+    car: 0.45
+    bicycle: 0.45
+    motorcycle: 0.45
+    bus: 0.50
+    truck: 0.50
+    knife: 0.35
+    gun: 0.35
+    weapon: 0.35
+    fire: 0.30
+    flame: 0.30
+    smoke: 0.30
+
+# ===========================================
+# BEHAVIORAL ANALYSIS CONFIGURATION
+# ===========================================
+aggression_detection:
+  enabled: true
+  threshold: 0.7
+  cooldown_seconds: 5.0
+  # Analyze pose for: raised arms, wide stance, leaning forward
+  # Also detect sudden acceleration as aggressive movement
+
+stalking_detection:
+  enabled: true
+  min_duration_seconds: 15
+  min_proximity_px: 100
+  cooldown_seconds: 10.0
+  # Track sustained close proximity between two persons
+
+enhanced_anomaly:
+  enabled: true
+  run_speed_px_per_sec: 150
+  fall_velocity_px_per_sec: 200
+  # Detect: running, sudden stops, falls
+
+abandoned_object:
+  enabled: true
+  threshold_seconds: 30
+  min_object_area: 500
+  # Detect items stationary for extended periods

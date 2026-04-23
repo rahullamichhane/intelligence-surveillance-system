@@ -1,0 +1,84 @@
+# ===========================================
+# PRIVACY-PRESERVING CONFIGURATION
+# ===========================================
+
+# --- Privacy Masking Settings ---
+privacy_masking:
+  enabled: true
+  mask_type: blur              # blur, pixelate, solid, mask, smart
+  blur_kernel_size: 31         # Must be odd number
+  pixelation_scale: 15
+  
+  # Face-specific
+  face_mask_enabled: true
+  face_blur_strength: 31
+  
+  # Body masking
+  mask_full_body: false        # Mask entire person
+  mask_upper_body: false       # Mask torso only
+  
+  # Selective masking
+  mask_unknown_faces: true     # Mask unknown persons
+  mask_known_faces: false      # Mask known persons (watchlist)
+  mask_in_restricted_zones: true
+  
+  # Dynamic masking (mask after time)
+  enable_dynamic_masking: true
+  mask_after_seconds: 30       # Start masking after 30 seconds
+  unmask_on_alert: true        # Temporarily unmask for alerts
+
+# --- Edge-Only Storage Settings ---
+edge_storage:
+  enabled: true
+  storage_root: data/edge_storage
+  
+  # Storage limits
+  max_storage_gb: 10.0         # Maximum storage
+  retention_days: 7            # Keep data for 7 days
+  auto_cleanup: true           # Auto-delete old files
+  
+  # Video recording
+  record_on_motion: true
+  pre_buffer_seconds: 5        # Buffer before motion
+  post_buffer_seconds: 10      # Buffer after motion
+  max_clip_duration: 60        # Max clip length (seconds)
+  video_quality: 23            # CRF (lower = better)
+  
+  # Snapshots
+  save_alert_snapshots: true
+  snapshot_quality: 90
+  
+  # Privacy
+  mask_before_storage: true    # Apply mask before saving
+  anonymize_metadata: true     # Remove PII from metadata
+  
+  # Network isolation
+  local_only: true             # No cloud upload
+  allow_export: false          # No manual export
+
+# --- Synthetic Data Generation ---
+synthetic_data:
+  enabled: false
+  output_dir: data/synthetic
+  
+  # Person generation
+  num_unique_persons: 100
+  height_range: [150, 200]     # cm
+  clothing_variations: 50
+  
+  # Backgrounds
+  generate_backgrounds: true
+  num_backgrounds: 100
+  
+  # Augmentation
+  lighting_variations: true
+  angle_variations: true
+  occlusion_ratio: 0.1
+
+# --- Protected Zones ---
+protected_zones:
+  # Define areas that should always be masked
+  # Example: changing rooms, bathrooms
+  - name: "restricted_area_1"
+    points: [[100, 100], [200, 100], [200, 200], [100, 200]]
+    always_mask: true
