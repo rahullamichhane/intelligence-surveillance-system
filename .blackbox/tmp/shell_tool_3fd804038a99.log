@@ -1,7 +1,0 @@
-HTTP/1.1 200 OK
-Server: Werkzeug/3.1.8 Python/3.14.3
-Date: Thu, 23 Apr 2026 15:12:23 GMT
-Content-Type: text/html; charset=utf-8
-Content-Length: 16443
-Connection: close
-
